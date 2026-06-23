@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MedTrack Pro</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231976D2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z'/%3E%3Cpath d='M3.22 12H9.5l1.5-4.5 2 10 1.5-5.5h5.28'/%3E%3C/svg%3E" />
+    <script>
+      const originalConsoleError = console.error;
+      console.error = function(...args) {
+        if (args.length > 0 && typeof args[0] === 'string' && (
+          args[0].includes('[vite] failed to connect') ||
+          args[0].includes('websocket') ||
+          args[0].includes('WebSocket')
+        )) {
+          return;
+        }
+        originalConsoleError.apply(console, args);
+      };
+
+      const originalConsoleWarn = console.warn;
+      console.warn = function(...args) {
+        if (args.length > 0 && typeof args[0] === 'string' && (
+          args[0].includes('[vite] failed to connect') ||
+          args[0].includes('websocket') ||
+          args[0].includes('WebSocket')
+        )) {
+          return;
+        }
+        originalConsoleWarn.apply(console, args);
+      };
+
+      window.addEventListener('error', (event) => {
+        if (event.message && (
+          event.message.includes('websocket') ||
+          event.message.includes('WebSocket') ||
+          event.message.includes('vite') ||
+          event.message.includes('Script error') ||
+          event.message.includes('Script error.') ||
+          event.filename && event.filename.includes('vite')
+        )) {
+          event.stopImmediatePropagation();
+          event.preventDefault();
+        }
+      }, true);
+
+      window.addEventListener('unhandledrejection', (event) => {
+        const reason = event.reason;
+        const msg = reason && (reason.message || String(reason));
+        if (msg && (
+          msg.includes('websocket') ||
+          msg.includes('WebSocket') ||
+          msg.includes('vite') ||
+          msg.includes('Script error')
+        )) {
+          event.stopImmediatePropagation();
+          event.preventDefault();
+        }
+      }, true);
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
